@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#05070a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Coach Boxe">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥊</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230b1f3a%22/><text x=%2250%25%22 y=%2255%25%22 font-size=%2265%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🥊</text></svg>">
+  <title>Coach Boxe Anglaise — Programme Pro</title>
+  <style>
+    :root {
+      --bg-black: #05070a;
+      --bg-navy: #0b1f3a;
+      --bg-navy-light: #132b4c;
+      --bg-anthracite: #12151a;
+      --bg-card: #161b22;
+      --border: #262f3b;
+      --text-white: #ffffff;
+      --text-gray: #9aa4b2;
+      --green: #78be20;
+      --green-dark: #5a9216;
+      --green-soft: rgba(120, 190, 32, 0.14);
+      --orange: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-navy) 0%, var(--bg-black) 55%);
+      color: var(--text-white);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 10, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand p { font-size: 0.72rem; color: var(--text-gray); }
+    .badge-pro {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(120, 190, 32, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-anthracite));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-navy {
+      background: linear-gradient(145deg, var(--bg-navy), var(--bg-anthracite));
+      border: 1px solid #1e3a5f;
+    }
+
+    .card h2 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card h3 { font-size: 0.92rem; margin-bottom: 8px; color: var(--text-white); }
+    .muted { color: var(--text-gray); font-size: 0.85rem; }
+
+    .level-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 6px;
+    }
+
+    .level-btn {
+      background: var(--bg-black);
+      color: var(--text-gray);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .level-btn.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .progress-wrap { margin: 14px 0; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-gray); margin-bottom: 6px; }
+    .progress-bar { height: 8px; background: var(--bg-black); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.3s ease; }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--green);
+      color: #05070a;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #89d12c; }
+
+    .btn-secondary {
+      background: var(--bg-navy-light);
+      color: var(--text-white);
+      border: 1px solid #264873;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .summary-tile:hover { border-color: var(--green); }
+    .tile-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 8px;
+      border-radius: 10px;
+      background: var(--bg-navy);
+      border: 1px solid #244066;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: 1rem;
+    }
+    .tile-title { font-size: 0.8rem; font-weight: 700; }
+    .tile-sub { font-size: 0.7rem; color: var(--text-gray); margin-top: 2px; }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(5, 7, 10, 0.5);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .checklist-item.done { border-color: rgba(120, 190, 32, 0.5); opacity: 0.75; }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--text-gray);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #05070a;
+    }
+    .checklist-item.done .check-box { background: var(--green); border-color: var(--green); }
+    .item-title { font-size: 0.88rem; font-weight: 600; }
+    .checklist-item.done .item-title { text-decoration: line-through; color: var(--text-gray); }
+    .item-sub { font-size: 0.75rem; color: var(--text-gray); }
+
+    .days-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .day-pill {
+      background: var(--bg-card);
+      color: var(--text-gray);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .day-pill.active { background: var(--green); color: #05070a; border-color: var(--green); }
+
+    .timer-display {
+      font-size: 3.4rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 14px 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-white);
+    }
+    .timer-status {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .timer-status.rest { color: var(--orange); }
+    .timer-controls { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+
+    .water-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .water-cup {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: var(--bg-black);
+      border: 1px solid var(--border);
+      color: var(--text-gray);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .water-cup.filled {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .meal-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .meal-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meal-tag { font-size: 0.72rem; font-weight: 700; color: var(--green); text-transform: uppercase; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(5, 7, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-gray);
+      padding: 10px 4px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--green); }
+    .nav-icon { font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Coach Boxe Anglaise</h1>
+      <p>Programme Pro · Technique & Cardio</p>
+    </div>
+    <div class="badge-pro" id="header-level">INTERMÉDIAIRE</div>
+  </header>
+
+  <main>
+    <!-- VUE ACCUEIL -->
+    <section id="view-home" class="view active">
+      <div class="card card-navy">
+        <h2>Choisis ton niveau</h2>
+        <p class="muted">Adapte la durée des rounds et le volume d'entraînement.</p>
+        <div class="level-selector">
+          <button class="level-btn" data-level="debutant" onclick="setLevel('debutant')">Débutant</button>
+          <button class="level-btn active" data-level="intermediaire" onclick="setLevel('intermediaire')">Intermédiaire</button>
+          <button class="level-btn" data-level="pro" onclick="setLevel('pro')">Pro</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Progression de la séance</span>
+            <span id="progress-text">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="switchView('program')">
+          ▶ Lancer la séance du jour
+        </button>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-tile" onclick="switchView('program')">
+          <div class="tile-icon">🥊</div>
+          <div class="tile-title">Programme</div>
+          <div class="tile-sub" id="tile-day-label">Jour 1</div>
+        </div>
+        <div class="summary-tile" onclick="switchView('timer')">
+          <div class="tile-icon">⏱️</div>
+          <div class="tile-title">Chrono</div>
+          <div class="tile-sub" id="tile-round-label">3:00 / 1:00</div>
+        </div>
+        <div class="summary-tile" onclick="switchView('nutrition')">
+          <div class="tile-icon">💧</div>
+          <div class="tile-title">Eau</div>
+          <div class="tile-sub" id="tile-water-label">0 / 2.0 L</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Checklist pré-séance</h3>
+        <div id="pre-checklist"></div>
+      </div>
+    </section>
+
+    <!-- VUE PROGRAMME -->
+    <section id="view-program" class="view">
+      <div class="days-bar" id="days-bar"></div>
+      <div class="card card-navy">
+        <h2 id="day-title">Jour 1 — Fondamentaux & Jab</h2>
+        <p class="muted" id="day-focus">Focus : Garde, jeu de jambes et précision.</p>
+      </div>
+      <div class="card">
+        <h3>Exercices du jour</h3>
+        <div id="day-exercises"></div>
+        <button class="btn-secondary" style="width:100%; margin-top:8px;" onclick="resetDay()">
+          Réinitialiser ce jour
+        </button>
+      </div>
+    </section>
+
+    <!-- VUE CHRONO -->
+    <section id="view-timer" class="view">
+      <div class="card card-navy" style="text-align:center;">
+        <div class="timer-status" id="timer-phase">PRÊT · ROUND 1 / 6</div>
+        <div class="timer-display" id="timer-display">03:00</div>
+        <p class="muted" id="timer-meta">Round : 3:00 · Repos : 1:00</p>
+        <div class="timer-controls">
+          <button class="btn-primary" style="max-width:160px;" id="timer-toggle" onclick="toggleTimer()">Démarrer</button>
+          <button class="btn-secondary" onclick="resetTimer()">Réinitialiser</button>
+          <button class="btn-secondary" onclick="skipPhase()">Suivant ⏭</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Réglages rapides</h3>
+        <div class="level-selector">
+          <button class="level-btn" onclick="applyPreset(120, 60, 4)">2:00 / 1:00 (4R)</button>
+          <button class="level-btn" onclick="applyPreset(180, 60, 6)">3:00 / 1:00 (6R)</button>
+          <button class="level-btn" onclick="applyPreset(180, 45, 10)">3:00 / 0:45 (10R)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE NUTRITION & HYDRATATION -->
+    <section id="view-nutrition" class="view">
+      <div class="card card-navy">
+        <h2>Hydratation quotidienne</h2>
+        <p class="muted">Objectif : 8 verres (2,0 L) — clique pour valider.</p>
+        <div class="water-grid" id="water-grid"></div>
+        <p class="muted" style="margin-top:10px;" id="water-status">0 verre bu (0.0 L / 2.0 L)</p>
+      </div>
+
+      <div class="card">
+        <h3>Repas type du boxeur</h3>
+        <div class="meal-row">
+          <div class="meal-tag">Petit-déjeuner</div>
+          <div class="item-title">Flocons d'avoine, banane, œufs brouillés</div>
+          <div class="item-sub">Énergie longue durée + protéines.</div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-tag">Déjeuner</div>
+          <div class="item-title">Poulet ou poisson, riz basmati, légumes verts</div>
+          <div class="item-sub">Recharge glycogène avant la séance.</div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-tag">Pré-entraînement (1h avant)</div>
+          <div class="item-title">1 banane + poignée d'amandes ou compote</div>
+          <div class="item-sub">Digestion rapide sans lourdeur.</div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-tag">Dîner</div>
+          <div class="item-title">Omelette / tofu / saumon + patate douce & salade</div>
+          <div class="item-sub">Récupération musculaire nocturne.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')">
+      <span class="nav-icon">🏠</span>Accueil
+    </button>
+    <button class="nav-btn" data-view="program" onclick="switchView('program')">
+      <span class="nav-icon">🥊</span>Programme
+    </button>
+    <button class="nav-btn" data-view="timer" onclick="switchView('timer')">
+      <span class="nav-icon">⏱️</span>Chrono
+    </button>
+    <button class="nav-btn" data-view="nutrition" onclick="switchView('nutrition')">
+      <span class="nav-icon">💧</span>Nutrition
+    </button>
+  </nav>
+
+  <script>
+    const LEVEL_CONFIG = {
+      debutant: { label: 'DÉBUTANT', roundSec: 120, restSec: 60, rounds: 4 },
+      intermediaire: { label: 'INTERMÉDIAIRE', roundSec: 180, restSec: 60, rounds: 6 },
+      pro: { label: 'PRO', roundSec: 180, restSec: 45, rounds: 10 }
+    };
+
+    const PRE_CHECKLIST = [
+      { id: 'pre1', title: 'Bandes / mitaines mises', sub: 'Protection des poignets et métacarpes' },
+      { id: 'pre2', title: 'Échauffement articulaire (5 min)', sub: 'Nuque, épaules, hanches, chevilles' },
+      { id: 'pre3', title: 'Bouteille d’eau à portée', sub: 'Petites gorgées entre les rounds' }
+    ];
+
+    const PROGRAM_DAYS = [
+      {
+        title: 'Jour 1 — Fondamentaux & Jab',
+        focus: 'Garde haute, jeu de jambes et jab précis.',
+        exercises: [
+          { id: 'd1e1', title: 'Corde à sauter', sub: '3 rounds · rythme souple' },
+          { id: 'd1e2', title: 'Shadow boxing (Jab uniquement)', sub: '2 rounds · double jab et déplacements' },
+          { id: 'd1e3', title: 'Sac lourd : 1-2 (Jab-Cross)', sub: '3 rounds · retour rapide en garde' },
+          { id: 'd1e4', title: 'Gainage & abdos', sub: '3 × 45 sec planche + 20 crunchs' }
+        ]
+      },
+      {
+        title: 'Jour 2 — Crochets & Esquives',
+        focus: 'Travail mi-distance, pivots et défense.',
+        exercises: [
+          { id: 'd2e1', title: 'Corde à sauter active', sub: '3 rounds · montées de genoux toutes les 30s' },
+          { id: 'd2e2', title: 'Shadow : Esquives rotatives', sub: '2 rounds · 1-2 puis roulade latérale' },
+          { id: 'd2e3', title: 'Sac : 1-2-3 (Jab-Cross-Crochet)', sub: '3 rounds · rotation des hanches' },
+          { id: 'd2e4', title: 'Pompes explosives', sub: '4 × 12 répétitions' }
+        ]
+      },
+      {
+        title: 'Jour 3 — Cardio & Enchaînements',
+        focus: 'Volume, endurance et précision sous fatigue.',
+        exercises: [
+          { id: 'd3e1', title: 'Fractionné corde / burpees', sub: '4 × (30s sprint / 30s léger)' },
+          { id: 'd3e2', title: 'Shadow : 4 coups minimum', sub: '3 rounds · varier corps et tête' },
+          { id: 'd3e3', title: 'Sac : Enchaînement libre', sub: '3 rounds · finir fort les 20 dernières sec' },
+          { id: 'd3e4', title: 'Étirements complets', sub: '10 minutes (épaules, dos, mollets)' }
+        ]
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('boxe_pro_state') || '{}');
+    if (!state.level) state = { level: 'intermediaire', dayIdx: 0, checked: {}, water: 0 };
+
+    function saveState() {
+      localStorage.setItem('boxe_pro_state', JSON.stringify(state));
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLevel(level) {
+      state.level = level;
+      saveState();
+      const cfg = LEVEL_CONFIG[level];
+      document.getElementById('header-level').textContent = cfg.label;
+      document.querySelectorAll('.level-btn[data-level]').forEach(b => {
+        b.classList.toggle('active', b.dataset.level === level);
+      });
+      applyPreset(cfg.roundSec, cfg.restSec, cfg.rounds);
+      updateTiles();
+    }
+
+    function toggleCheck(id) {
+      state.checked[id] = !state.checked[id];
+      saveState();
+      renderChecklist();
+      renderDay();
+      updateProgress();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('pre-checklist');
+      container.innerHTML = PRE_CHECKLIST.map(item => {
+        const done = !!state.checked[item.id];
+        return `
+          <div class="checklist-item ${done ? 'done' : ''}" onclick="toggleCheck('${item.id}')">
+            <div class="check-box">${done ? '✓' : ''}</div>
+            <div>
+              <div class="item-title">${item.title}</div>
+              <div class="item-sub">${item.sub}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderDaysBar() {
+      const bar = document.getElementById('days-bar');
+      bar.innerHTML = PROGRAM_DAYS.map((_, idx) => `
+        <button class="day-pill ${state.dayIdx === idx ? 'active' : ''}" onclick="selectDay(${idx})">
+          Jour ${idx + 1}
+        </button>`).join('');
+    }
+
+    function selectDay(idx) {
+      state.dayIdx = idx;
+      saveState();
+      renderDaysBar();
+      renderDay();
+      updateTiles();
+      updateProgress();
+    }
+
+    function renderDay() {
+      const day = PROGRAM_DAYS[state.dayIdx];
+      document.getElementById('day-title').textContent = day.title;
+      document.getElementById('day-focus').textContent = 'Focus : ' + day.focus;
+      const container = document.getElementById('day-exercises');
+      container.innerHTML = day.exercises.map(ex => {
+        const done = !!state.checked[ex.id];
+        return `
+          <div class="checklist-item ${done ? 'done' : ''}" onclick="toggleCheck('${ex.id}')">
+            <div class="check-box">${done ? '✓' : ''}</div>
+            <div>
+              <div class="item-title">${ex.title}</div>
+              <div class="item-sub">${ex.sub}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function resetDay() {
+      PROGRAM_DAYS[state.dayIdx].exercises.forEach(ex => delete state.checked[ex.id]);
+      saveState();
+      renderDay();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const items = [...PRE_CHECKLIST, ...PROGRAM_DAYS[state.dayIdx].exercises];
+      const done = items.filter(i => state.checked[i.id]).length;
+      const pct = Math.round((done / items.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '%';
+    }
+
+    function renderWater() {
+      const grid = document.getElementById('water-grid');
+      grid.innerHTML = Array.from({ length: 8 }, (_, i) => {
+        const filled = i < state.water;
+        return `<button class="water-cup ${filled ? 'filled' : ''}" onclick="setWater(${i + 1})">${i + 1}</button>`;
+      }).join('');
+      const liters = (state.water * 0.25).toFixed(2);
+      document.getElementById('water-status').textContent = `${state.water} verre(s) bu(s) (${liters} L / 2.00 L)`;
+      updateTiles();
+    }
+
+    function setWater(count) {
+      state.water = state.water === count ? count - 1 : count;
+      saveState();
+      renderWater();
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTiles() {
+      const cfg = LEVEL_CONFIG[state.level];
+      document.getElementById('tile-day-label').textContent = `Jour ${state.dayIdx + 1}`;
+      document.getElementById('tile-round-label').textContent = `${Math.floor(cfg.roundSec/60)}:${String(cfg.roundSec%60).padStart(2,'0')} / ${Math.floor(cfg.restSec/60)}:${String(cfg.restSec%60).padStart(2,'0')}`;
+      document.getElementById('tile-water-label').textContent = `${(state.water * 0.25).toFixed(1)} / 2.0 L`;
+    }
+
+    // --- CHRONO ---
+    let timer = {
+      roundSec: 180, restSec: 60, totalRounds: 6,
+      currentRound: 1, isRest: false, remaining: 180, running: false, intervalId: null
+    };
+
+    function beep(freq = 880, duration = 0.25) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function renderTimer() {
+      document.getElementById('timer-display').textContent = formatTime(timer.remaining);
+      const phaseEl = document.getElementById('timer-phase');
+      phaseEl.textContent = timer.isRest
+        ? `REPOS · ROUND ${timer.currentRound} / ${timer.totalRounds}`
+        : `${timer.running ? 'BOXE !' : 'PRÊT'} · ROUND ${timer.currentRound} / ${timer.totalRounds}`;
+      phaseEl.classList.toggle('rest', timer.isRest);
+      document.getElementById('timer-meta').textContent = `Round : ${formatTime(timer.roundSec)} · Repos : ${formatTime(timer.restSec)}`;
+      document.getElementById('timer-toggle').textContent = timer.running ? 'Pause' : 'Démarrer';
+    }
+
+    function applyPreset(roundSec, restSec, totalRounds) {
+      stopTimer();
+      timer.roundSec = roundSec;
+      timer.restSec = restSec;
+      timer.totalRounds = totalRounds;
+      timer.currentRound = 1;
+      timer.isRest = false;
+      timer.remaining = roundSec;
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      if (timer.running) {
+        stopTimer();
+      } else {
+        timer.running = true;
+        beep(880, 0.2);
+        timer.intervalId = setInterval(() => {
+          timer.remaining--;
+          if (timer.remaining <= 0) {
+            beep(timer.isRest ? 880 : 440, 0.35);
+            skipPhase();
+          } else {
+            renderTimer();
+          }
+        }, 1000);
+        renderTimer();
+      }
+    }
+
+    function stopTimer() {
+      timer.running = false;
+      if (timer.intervalId) clearInterval(timer.intervalId);
+      timer.intervalId = null;
+      renderTimer();
+    }
+
+    function resetTimer() {
+      applyPreset(timer.roundSec, timer.restSec, timer.totalRounds);
+    }
+
+    function skipPhase() {
+      if (!timer.isRest) {
+        if (timer.currentRound >= timer.totalRounds) {
+          stopTimer();
+          timer.remaining = 0;
+          document.getElementById('timer-phase').textContent = 'SÉANCE TERMINÉE !';
+          document.getElementById('timer-display').textContent = '00:00';
+          return;
+        }
+        timer.isRest = true;
+        timer.remaining = timer.restSec;
+      } else {
+        timer.isRest = false;
+        timer.currentRound++;
+        timer.remaining = timer.roundSec;
+      }
+      renderTimer();
+    }
+
+    // Init
+    setLevel(state.level);
+    renderChecklist();
+    renderDaysBar();
+    renderDay();
+    renderWater();
+    updateProgress();
+  </script>
+</body>
+</html>
